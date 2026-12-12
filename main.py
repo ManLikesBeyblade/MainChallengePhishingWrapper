@@ -19,3 +19,8 @@ def extract_email_content(filepath):
         body = msg.get_content()
 
     return subject, body
+
+
+if __name__ == "__main__":
+    print(f"--- Subject ---\n{extract_email_content('/home/dustyd-mint/Pictures/test_email.eml')[0]}")
+    print(f"--- Body ---\n{extract_email_content('/home/dustyd-mint/Pictures/test_email.eml')[1]}")
