@@ -1,0 +1,108 @@
+Delivered-To: ckoalman195@gmail.com
+Received: by 2002:a05:7011:1908:b0:57c:f0ce:da61 with SMTP id my8csp1766213mdb;
+        Sat, 12 Dec 2026 07:49:51 -0800 (PST)
+X-Received: by 2002:a05:600c:5550:b0:4bb:ac6c:de67 with SMTP id 5b1f17b1804b1-4bc34d58e5fmr24446545e9.14.1797090591727;
+        Sat, 12 Dec 2026 07:49:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797090591; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BF3oL7MGbAMQXFDrpxb0wmAyI8FftlXVH5ROnWsSc6pfahPl7RH3XcT/bTtDI/Bkmn
+         yHWX58asy+MCxjF5O2vxOAr6dlCbt0hKLmcl5tsBbbhXhhynaPHrxHmSU5CYW/EYEGNj
+         Lzqnv9yPrHZmBhq3pMb0QtwfsxFA4DBFnbVYk0ob2G4n5JdGRdSaKxx7oXfOgsdHDDgM
+         oQCEm5hp5pw/VXyLAnFdzkFRJTlcMLmoki+NMaR7lYbb+LkGxbf5C+il0dmaaOMatOZO
+         FuRXYC0WSPOn/gQYhO2AI6N1llHsVzpn3wmso2OtFaBlC6rnsAtvN8o4lv/NMyOrhQpU
+         lg8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:subject:from:to:content-language
+         :user-agent:mime-version:date:message-id:dkim-signature;
+        bh=8/4TqCg3tMJXaj4oO8rSZ9h6s1gTmTzIHENRjJwdBYc=;
+        fh=kzF5hKcJzpNhqEN6l/0QGI0vgsu0kiqpWRJSQGlis1g=;
+        b=pWKGz7/ua75TIw7o3pDskZ8fiqRFKbpAuOSg6VkK4Atkcr7OcIeE3hv6nrlV+VJ3Bt
+         yBVxNz1qawsZDUQJ3i6izwASUwcHAoBzEm8J7xWM7tH9IFHy4moCu8Z7pIOGr+SX2jp1
+         JZN465RZdAffGos5F5G+AftPi+J2TzVw7dv8wo3OJGZfy6TT/9h2A3S2UnidixedMbCN
+         0gv+enx8lN1CmERS/w/QAaAbS5Jcd1saJhDp/4X0Hh95C2qHQdIQ+5aJs5Di1qomXCIX
+         ExKFiTU/qM5Mk5Dijpx5SLZsW9a32GBx5+i0XgceLLG+iBQoQ1jGxevXRUcIhz1+1X+y
+         NA6w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=b8cmYfqb;
+       spf=pass (google.com: domain of dustyofficial314@gmail.com designates 209.85.220.65 as permitted sender) smtp.mailfrom=dustyofficial314@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <dustyofficial314@gmail.com>
+Received: from mail-sor-f65.google.com (mail-sor-f65.google.com. [209.85.220.65])
+        by mx.google.com with SMTPS id ffacd0b85a97d-4e5a5b1e614sor122948f8f.3.2026.12.12.07.49.51
+        for <ckoalman195@gmail.com>
+        (Google Transport Security);
+        Sat, 12 Dec 2026 07:49:51 -0800 (PST)
+Received-SPF: pass (google.com: domain of dustyofficial314@gmail.com designates 209.85.220.65 as permitted sender) client-ip=209.85.220.65;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20260707 header.b=b8cmYfqb;
+       spf=pass (google.com: domain of dustyofficial314@gmail.com designates 209.85.220.65 as permitted sender) smtp.mailfrom=dustyofficial314@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797090591; x=1797695391; dara=google.com;
+        h=content-transfer-encoding:content-type:subject:from:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8/4TqCg3tMJXaj4oO8rSZ9h6s1gTmTzIHENRjJwdBYc=;
+        b=b8cmYfqbkdypo21woA2fdqxGZNSMGan2yTRIaSTiSdgYLYOvOD1PtPeG6GQXt9Rr9g
+         5kUeZThsq5WDfXVRYRBkXutWZSSygl6q1UYz0VD0kvTv81Pnlg+spOewPPdj7dJPDRZA
+         bdJZDU3Yu2+Cd48w29Pl2hrLuaLxTqBgb1pr6+WfCqWo3q0KLTRvo8VFgi9sr9jrJOSV
+         XcgofV7zpijQJRWBJp2nA+0ML0wdf0eczT+PDU+n8DFqMKqPnpi87GqnPR9IA8yTebE5
+         88Ft205lQOlX+iWtjbNR5eFBy2pP9sHXlTMLG4ymsMEdkZiey1TnPIlAamwCPlZofdp9
+         McHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797090591; x=1797695391;
+        h=content-transfer-encoding:content-type:subject:from:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8/4TqCg3tMJXaj4oO8rSZ9h6s1gTmTzIHENRjJwdBYc=;
+        b=YpZlrRAQ2A1SG2AJnINU6TL2CiWdTa/qX4n8TC7you2bppUUc5hD85FPpuZz2EKg/A
+         oDplPYOGCtV/v+hsqexTHEO8LjscrUKIU9hvOwwf5w0zaCQGPRuCEXqGUWHNmHS12NAj
+         zpOPXR5i6GIJPmiFfnqqMLy8xBnLApT/9D5IQ9HNkokPf5efvkHm9K1VnSZ4WeHoNDtR
+         FV+WEm/Kj78lCkT5snxVebgB4JQr0MKThdm0fOGlGcoJcvIfFz8BVHQnUQj9MuiwYyr0
+         o7k9n0oQsEBsgM6Jlvy4pVI1OaCEOdtA4fy7Itj0HvZzbSs+0rVvWM6q+bD1d+qqhrhq
+         2qkQ==
+X-Gm-Message-State: AB4q+uHDrwaRvuX/Nd/bJkaMdOv6YIEbxIlgG4OvXFkAQLuaUi8VG4b+
+	w9VoC+AlKUTMpIJQ8hIzumgH3T37hZJqeGuALTzf13I86BNclf9rKAp1IqU5hharDU/gXwBW
+X-Gm-Gg: AZFdTZfpWuZ2f61pGctAlgerNIdFCHYbUAEVKk/cNiQt58+OqA0eAxJ/c1RTaOJrJFC
+	M3uJt2ajLSD61jekuPTA1/4mi/7TOW8yQXvn4tKkdBB0z/zPJlNycy9Y8JB+dt+B2ST2/nRcmRz
+	FvnYIM0cZuXGBNqT/hFo4TYfZMAEMQSm0W8HfTZWfKWq5NlhYoV7Huoefd3vL033H68T/OOknVK
+	7U2XWTxSMgD+tTHVEsGN9ecSx4REBLfm6eZNnqJo9pcY5tKHc1Bimnl3Ndz3eFJJFoYjzx/lf1+
+	G+Eyt8jI0jCrOh0nnPlRxvYraWIRZTNIL7b2AnMj2NrRAPc7o1UZKLium8z7QHU0oQhIDsDd4Nq
+	EYwv2f3Vb6zHXN3Tq7YVXjIRu3BSIAWX+etcSWUtMPxHWWdBvjurtG0xlcNw8en63M/GoUD+XLT
+	Uq3qJxdeLQCCuTS2jsIia7gsU+jRz/wm3KNVvU3n5HXU9jP6ftnN+Uviim0MB5+FNOVzpdY1ins
+	CGtj6uMDy4LQaH8NZWE3fwKhNeSQ4nbJv4L4kNhvr2W/7EiAYjbZXeiPQZ/xSKjbRHXiAv4s/FX
+	s3Sy8KHXVZC2Yhd3oKiQsnYAnWsvvvsGTjz0ZhQjbA9jD2Laa3qXhbpMET8IzdRa3PxeZIhg0Hh
+	EusMc4N8=
+X-Received: by 2002:adf:e8c9:0:b0:487:27f9:844 with SMTP id ffacd0b85a97d-4e4e77079abmr2968248f8f.57.1797090591212;
+        Sat, 12 Dec 2026 07:49:51 -0800 (PST)
+Return-Path: <dustyofficial314@gmail.com>
+Received: from [10.233.184.41] (uom-130-88-208-201.manchester.ac.uk. [130.88.208.201])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b7ceasm13087937f8f.58.2026.12.12.07.49.50
+        for <ckoalman195@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 07:49:50 -0800 (PST)
+Message-ID: <83b3f5ec-11d5-4e38-8868-60da0876dfab@gmail.com>
+Date: Sat, 12 Dec 2026 15:49:50 +0000
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: ckoalman195@gmail.com
+From: dusty <dustyofficial314@gmail.com>
+Subject: Test email for SpyHack
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+This is a test email for SpyHack
+
+spam spam spam
+
+luma
+
+phishing
+
+ From dusty
+

@@ -1,0 +1,8 @@
+{
+    "imap_server": "imap.gmail.com",
+    "username": "ckoalman195@gmail.com",
+    "password": "dglrzykvaqhngthf",
+    "folder": "INBOX",
+    "search_criteria": "ALL",
+    "download_dir": "./downloaded_emails/"
+}

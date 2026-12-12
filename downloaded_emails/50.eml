@@ -1,0 +1,414 @@
+Delivered-To: ckoalman195@gmail.com
+Received: by 2002:a05:7010:40d4:b0:52e:c02a:5a3a with SMTP id y20csp4335170mdb;
+        Sat, 20 Jun 2026 06:04:50 -0700 (PDT)
+X-Received: by 2002:a17:90b:57f0:b0:366:132:fda7 with SMTP id 98e67ed59e1d1-37d1603aa0amr7374750a91.10.1781960689524;
+        Sat, 20 Jun 2026 06:04:49 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1781960689; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WadapkYjNb5hOyzvXUDV1bn+pqmT3iD0nmbn7tEJ4X3h2bScDZkH2b9rmVYK2WmG3r
+         vfiM79uI4i3a0m+MTGPCa+EUCSGlLm49t22uYdww9JXAKjY6/AWqVL/ps+psJp/8XFLd
+         Ip64HRkjxqCeesvL8wupReNS8EMtmB/VVWPQ6hejUJWpTemFZHjYrQqYzXE5sOhI7qT6
+         zjZWTaYAQss637FXRDzPxt2ltHkUqYqlqSIV2lsbdcZVxYyyJCEM1pL1rPS8O6lCGgXw
+         9GPi8UiFLIde5scgm9R0e+0aCy5e1COvtgNsUiGcb/yDLaiU8m79NEysbDKddu6lrcug
+         3LUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:mime-version:from:date:dkim-signature
+         :dkim-signature;
+        bh=Qgvam2zoo5WkwwlVRwHKmiuDebRjHwCWCyVe8/0KfRU=;
+        fh=kzF5hKcJzpNhqEN6l/0QGI0vgsu0kiqpWRJSQGlis1g=;
+        b=bu+SDp3AOIhcZ3TvoeptupXu4JM1uBq38B7GetawmIiSq9tElB28oYCOKhZznGtgSk
+         9YH8MOriUYricro1YfkChDSlsL+wiE+3DWoY+XdStfJhfFa/e7KUBNguKPUFD15wEMcG
+         lSCrdTmhjmCQrOGeI1EoC9g6QTUBSU+VTXzKLNFiyh9xG9K5Fs+oxv9WjyLUn4OAUp+D
+         Bo9cQ4HcHqliRUFD4PrXQt2hqbxAC4t5LpwPINBvN1yrnY5kBwwu8Z3ZBXfpzANPxv3d
+         GBvotcjd1ytOz+BCmtjQOl5hamNOwQOIJZa1tyV9fKwwCvvu0LITmd1echml/bu4bGRl
+         A3sw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@discord.com header.s=s1 header.b=gthn1AgO;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=nI1oNgrQ;
+       spf=pass (google.com: domain of bounces+12551241-200c-ckoalman195=gmail.com@mail.discord.com designates 149.72.240.113 as permitted sender) smtp.mailfrom="bounces+12551241-200c-ckoalman195=gmail.com@mail.discord.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=discord.com
+Return-Path: <bounces+12551241-200c-ckoalman195=gmail.com@mail.discord.com>
+Received: from o23.ptr1336.discord.com (o23.ptr1336.discord.com. [149.72.240.113])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-c8bc64c1edcsi4251168a12.258.2026.06.20.06.04.48
+        for <ckoalman195@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 20 Jun 2026 06:04:49 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounces+12551241-200c-ckoalman195=gmail.com@mail.discord.com designates 149.72.240.113 as permitted sender) client-ip=149.72.240.113;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@discord.com header.s=s1 header.b=gthn1AgO;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=nI1oNgrQ;
+       spf=pass (google.com: domain of bounces+12551241-200c-ckoalman195=gmail.com@mail.discord.com designates 149.72.240.113 as permitted sender) smtp.mailfrom="bounces+12551241-200c-ckoalman195=gmail.com@mail.discord.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=discord.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=discord.com;
+	h=content-type:date:from:mime-version:subject:to:cc:content-type:date:
+	feedback-id:from:subject:to;
+	s=s1; t=1781960687;
+	bh=Qgvam2zoo5WkwwlVRwHKmiuDebRjHwCWCyVe8/0KfRU=;
+	b=gthn1AgOY5eDC1lo315atqFCfvVO+2KVaYlL7uRMYpYzDhSIxR9Fc3OSi/bvV/ygD6EA
+	asCGH1LohFMAZu9CYKi4w7vVGYwMaZVExTNWEkIgLHSBBDLW0S3x8b5amg5q8iKHGa4SEl
+	57pSoqerptH/+XvCVXsyExsC4+M93Dshl3QDzQ6n8k04HRfdC4qaQNdQKPCcmpNb3WDH5v
+	Ahd/vwfvrr9flKKBrIS5MUmzNKM2jLKyjdsMvxXEffZ4NPGRL9MXnTdRZ9VwsHkoMnLoBY
+	sKJ+niFf60kuGc/alxT1xjvCawp1byxnARkw5uKcgYF468VFEwFmBh2oju7MPP/Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:to:cc:content-type:date:
+	feedback-id:from:subject:to;
+	s=smtpapi; t=1781960687;
+	bh=Qgvam2zoo5WkwwlVRwHKmiuDebRjHwCWCyVe8/0KfRU=;
+	b=nI1oNgrQF1161plcmwTZ58ParB/g8ZDJy6xupyaRDOom0yDKPa0wwXKyX5Sy+7WJWqm8
+	cTSbXTI+PTWkcQJQjfkUhI3lWZcRqNXz4Sc3gkkK4BhL3b0V8oM+oXr8WU3Xg6DJzmE77Y
+	OnC9U7BYBdUrVsrkHQo6nK1aGx5FidJBk=
+Received: by recvd-canary-68559d8c69-dwd2q with SMTP id recvd-canary-68559d8c69-dwd2q-1-6A368FEF-B8
+	2026-06-20 13:04:47.859835955 +0000 UTC m=+306794.818548420
+Received: from MTI1NTEyNDE (unknown)
+	by geopod-ismtpd-17 (SG) with HTTP
+	id 08QtGqsQREm6h2IlmJuGHQ
+	Sat, 20 Jun 2026 13:04:47.834 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=6efaae23e4d9af26b9e83451c15e47f4677d3217a5bcba79cac1eaac6d6c
+Date: Sat, 20 Jun 2026 13:04:47 +0000 (UTC)
+From: Discord <noreply@discord.com>
+Mime-Version: 1.0
+Message-ID: <08QtGqsQREm6h2IlmJuGHQ@geopod-ismtpd-17>
+Subject: Account Scheduled for Deletion
+X-SG-EID: 
+ =?us-ascii?Q?u001=2Encph=2Fx3Jw0NdHDwq6twCdiOEjRqduaW+3S=2FWXBRXzv62NXoGt1LlW8ZOp?=
+ =?us-ascii?Q?GajFHOceOHo03BkVBAdIdAX1Bm0cg=2F62l9tRoyq?=
+ =?us-ascii?Q?nX2TQC8HSvHoH06OM0THIe7URs3bCHczkRICncM?=
+ =?us-ascii?Q?51nkUHyjMezBi51twrSjUjKNF+EMWdm4ftVv1av?=
+ =?us-ascii?Q?6MarCFYgyp0zingLcr5rxFrLx1QY6BCB1IICB0J?=
+ =?us-ascii?Q?j63CkgQhqgLLMhlUF5V7Qau2RoeE1faTYtHrjqr?= =?us-ascii?Q?Ypho?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3Bv8u9AiK47PS42TvQZXrXkuxmazuQYC=2FvKkk4?=
+ =?us-ascii?Q?S5upB9CdPK1=2F4Z3tgfrMBlvEKMRz4yHjnRgldoe?=
+ =?us-ascii?Q?gR2V+hyCxDw=3D?=
+To: ckoalman195@gmail.com
+X-Entity-ID: u001./CsYf4h0MhpT6Wn4uiuimw==
+
+--6efaae23e4d9af26b9e83451c15e47f4677d3217a5bcba79cac1eaac6d6c
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0
+
+ Hey chrisie_01,
+
+We have received a (dare we say, terrifying) request to permanently delete =
+your account. Your account has been deactivated and will be permanently del=
+eted after 14 days.
+
+Just in case you change your mind (or were a bit too curious with pushing b=
+uttons), or did not request to permanently delete your account, please logi=
+n to Discord to cancel this request.
+
+Login to Discord: https://click.discord.com/ls/click?upn=3Du001.a0NJ38DJJG1=
+sulNx5wS1jgDjoWg2e6MYtyjQrcwem-2Bug-2BDPgV1JGwVSlIAnAGKG-2BbZ49_Ri6LPfp9N-2=
+BL1Wu1ovWs4Pu-2BdydOb2tbrgOl3esHOVHRv0GzN0Q75-2BK-2Bx4WLDNwyPxiwSo-2Bt6aUMd=
+owP-2BYYbbZkCpLl4nmytFYhksLp-2FOseH-2FUuqocHgc2-2B3VseB9XCCzqKwEiq8QI-2FML8=
+vUr-2FkEJhR6p1ESKja6cvunjwqXau0zhMKn-2BUi15Sy2PTS6fAD258t4FXhDvxKH3ae65v4Ja=
+LdNYbBrtewis9mGuOt9QJSM5XxeayWNERD-2FT9WVI-2Bt0-2BoDGOyLN11-2FK4u0QpU3KCRw-=
+3D-3D
+
+**Important note for Apple iOS subscriptions:** if you have an active subsc=
+ription that was purchased on an Apple device, you must cancel this subscri=
+ption directly in your Apple device settings or with Apple support. Discord=
+ is unable to cancel iOS-originated subscriptions on behalf of users. More =
+information on how to cancel Apple subscriptions can be found here: https:/=
+/click.discord.com/ls/click?upn=3Du001.a0NJ38DJJG1sulNx5wS1jj6Q3vI84sNy0yt3=
+FJXuyt9Arpy2WAaWSAs8R8o7Q2vIy2gx_Ri6LPfp9N-2BL1Wu1ovWs4Pu-2BdydOb2tbrgOl3es=
+HOVHRv0GzN0Q75-2BK-2Bx4WLDNwyPFu-2BVsZPH5pM2oFywl-2F9VzhLCsinW4jwDanNARQi-2=
+FMDUEDWaWUJfFjomjgBr3WLkoKE-2BFJZx7a2Ztqp26ajzwyeoNbMyfLwR2MtKDNJliagU4BtVJ=
+66RY1y8GFI66iovHhlRO5QhEi0GEpPtjE4oRmyjwglexLtnJIvgVAme5WqiyNg2GI2N5lTEA1S3=
+SeCapXTgVOGy7FIDAESgrR79VwA-3D-3D Any active Discord subscriptions purchase=
+d with credit card, PayPal, or via an Android device will not renew after t=
+oday.
+
+
+--6efaae23e4d9af26b9e83451c15e47f4677d3217a5bcba79cac1eaac6d6c
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!doctype html>
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-microso=
+ft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office">
+<head>
+  <title></title>
+  <!--[if !mso]><!-- -->
+  <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+  <!--<![endif]-->
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+<style type=3D"text/css">
+  #outlook a { padding: 0; }
+  .ReadMsgBody { width: 100%; }
+  .ExternalClass { width: 100%; }
+  .ExternalClass * { line-height:100%; }
+  body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; -ms-text-si=
+ze-adjust: 100%; }
+  table, td { border-collapse:collapse; mso-table-lspace: 0pt; mso-table-rs=
+pace: 0pt; }
+  img { border: 0; height: auto; line-height: 100%; outline: none; text-dec=
+oration: none; -ms-interpolation-mode: bicubic; }
+  p { display: block; margin: 13px 0; }
+</style>
+<!--[if !mso]><!-->
+<style type=3D"text/css">
+  @media only screen and (max-width:480px) {
+    @-ms-viewport { width:320px; }
+    @viewport { width:320px; }
+  }
+</style>
+<!--<![endif]-->
+<!--[if mso]>
+<xml>
+  <o:OfficeDocumentSettings>
+    <o:AllowPNG/>
+    <o:PixelsPerInch>96</o:PixelsPerInch>
+  </o:OfficeDocumentSettings>
+</xml>
+<![endif]-->
+<!--[if lte mso 11]>
+<style type=3D"text/css">
+  .outlook-group-fix {
+    width:100% !important;
+  }
+</style>
+<![endif]-->
+
+<!--[if !mso]><!-->
+    <link href=3D"https://fonts.googleapis.com/css?family=3DUbuntu:300,400,=
+500,700" rel=3D"stylesheet" type=3D"text/css">
+    <style type=3D"text/css">
+
+        @import url(https://fonts.googleapis.com/css?family=3DUbuntu:300,40=
+0,500,700);
+
+    </style>
+  <!--<![endif]--><style type=3D"text/css">
+  @media only screen and (min-width:480px) {
+    .mj-column-per-100, * [aria-labelledby=3D"mj-column-per-100"] { width:1=
+00%!important; }
+  }
+</style>
+</head>
+<body style=3D"background: #F9F9F9;">
+  <div style=3D"background-color:#F9F9F9;"><!--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"640" align=3D"center" style=3D"width:640px;">
+        <tr>
+          <td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;">
+      <![endif]-->
+  <style type=3D"text/css">
+    html, body, * {
+      -webkit-text-size-adjust: none;
+      text-size-adjust: none;
+    }
+    a {
+      color:#1EB0F4;
+      text-decoration:none;
+    }
+    a:hover {
+      text-decoration:underline;
+    }
+  </style>
+<div style=3D"margin:0px auto;max-width:640px;background:transparent;"><tab=
+le role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-=
+size:0px;width:100%;background:transparent;" align=3D"center" border=3D"0">=
+<tbody><tr><td style=3D"text-align:center;vertical-align:top;direction:ltr;=
+font-size:0px;padding:40px 0px;"><!--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0"><tr><td style=3D"vertical-align:top;width:640px;">
+      <![endif]--><div aria-labelledby=3D"mj-column-per-100" class=3D"mj-co=
+lumn-per-100 outlook-group-fix" style=3D"vertical-align:top;display:inline-=
+block;direction:ltr;font-size:13px;text-align:left;width:100%;"><table role=
+=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" border=
+=3D"0"><tbody><tr><td style=3D"word-break:break-word;font-size:0px;padding:=
+0px;" align=3D"center"><table role=3D"presentation" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"border-collapse:collapse;border-spacing:0px;" align=
+=3D"center" border=3D"0"><tbody><tr><td style=3D"width:138px;"><a href=3D"h=
+ttps://click.discord.com/ls/click?upn=3Du001.a0NJ38DJJG1sulNx5wS1jvdSQ2XvqH=
+IrLV9yv-2FClqGMsQ561nXpQGbTcquM2dU3XOY_S_Ri6LPfp9N-2BL1Wu1ovWs4Pu-2BdydOb2t=
+brgOl3esHOVHRv0GzN0Q75-2BK-2Bx4WLDNwyPey62T6N2Jrxk-2FolLB1aJPy6L05liOJqjE3v=
+bR7577LHIEoGhDe24XxdbA8lJ4souJ1LhqwZifio4NoH87W6I95I4Ny9aOTzYQwbG3WsEiyMQ2Z=
+-2Fa1UlCFm-2B2gL8YKt9FZND-2BlkmA13DbiN0r0F9VlQ5yURtRmbV-2Biz0LvWcetHGrqLuqN=
+jO66sUlSsultQT1wkuyp-2BBuAdoDbIXSxnqsBg-3D-3D" target=3D"_blank"><img alt t=
+itle height=3D"38px" src=3D"https://cdn.discordapp.com/email_assets/592423b=
+8aedd155170617c9ae736e6e7.png" style=3D"border:none;border-radius:;display:=
+block;outline:none;text-decoration:none;width:100%;height:38px;" width=3D"1=
+38"></a></td></tr></tbody></table></td></tr></tbody></table></div><!--[if m=
+so | IE]>
+      </td></tr></table>
+      <![endif]--></td></tr></tbody></table></div><!--[if mso | IE]>
+      </td></tr></table>
+      <![endif]-->
+      <!--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"640" align=3D"center" style=3D"width:640px;">
+        <tr>
+          <td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;">
+      <![endif]--><div style=3D"max-width:640px;margin:0 auto;box-shadow:0p=
+x 1px 5px rgba(0,0,0,0.1);border-radius:4px;overflow:hidden"><div style=3D"=
+margin:0px auto;max-width:640px;background:#ffffff;"><table role=3D"present=
+ation" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-size:0px;width:100=
+%;background:#ffffff;" align=3D"center" border=3D"0"><tbody><tr><td style=
+=3D"text-align:center;vertical-align:top;direction:ltr;font-size:0px;paddin=
+g:40px 50px;"><!--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0"><tr><td style=3D"vertical-align:top;width:640px;">
+      <![endif]--><div aria-labelledby=3D"mj-column-per-100" class=3D"mj-co=
+lumn-per-100 outlook-group-fix" style=3D"vertical-align:top;display:inline-=
+block;direction:ltr;font-size:13px;text-align:left;width:100%;"><table role=
+=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" border=
+=3D"0"><tbody><tr><td style=3D"word-break:break-word;font-size:0px;padding:=
+0px;" align=3D"left"><div style=3D"cursor:auto;color:#737F8D;font-family:He=
+lvetica Neue, Helvetica, Arial, Lucida Grande, sans-serif;font-size:16px;li=
+ne-height:24px;text-align:left;">
+           =20
+  <h2 style=3D"font-family: Helvetica Neue, Helvetica, Arial, Lucida Grande=
+, sans-serif;font-weight: 500;font-size: 20px;color: #4F545C;letter-spacing=
+: 0.27px;">Hey chrisie_01,</h2>
+<p>We have received a (dare we say, terrifying) request to permanently dele=
+te your account. Your account has been deactivated and will be permanently =
+deleted after 14 days.</p>
+<p>Just in case you change your mind (or were a bit too curious with pushin=
+g buttons), or did not request to permanently delete your account, please l=
+ogin to Discord to cancel this request.</p>
+<p><strong>Important note for Apple iOS subscriptions:</strong> if you have=
+ an active subscription that was purchased on an Apple device, you must can=
+cel this subscription directly in your Apple device settings or with Apple =
+support. Discord is unable to cancel iOS-originated subscriptions on behalf=
+ of users. More information on how to cancel Apple subscriptions can be fou=
+nd <a href=3D"https://click.discord.com/ls/click?upn=3Du001.a0NJ38DJJG1sulN=
+x5wS1jj6Q3vI84sNy0yt3FJXuyt-2F0G22IeQe884X-2BYLEZZLcXG2oH_Ri6LPfp9N-2BL1Wu1=
+ovWs4Pu-2BdydOb2tbrgOl3esHOVHRv0GzN0Q75-2BK-2Bx4WLDNwyPD9r16bZ09RTvU2hdUWTa=
+DSqvfT5wvTShDq4j6PGP01GtJ9T6OPCUnV1-2Fnr5ABgfeH3IwKmsKWOyxcK6Id8SEaCIfHSQ9r=
+P8eO3GTQURySEmzAroFwoZ-2BP9bqHDeLGAhBKDS9QaJSDAZBpqnmDOSo2VfIp1zBbsFeQ9h0uv=
+5V7zd5kXL74QIvvbtHAr0P5jm-2Fb1FSDsx41HaXSQmcv5l8Xg-3D-3D" style=3D"font-fam=
+ily: Helvetica Neue, Helvetica, Arial, Lucida Grande, sans-serif;color: #58=
+65f2;">here</a>. Any active Discord subscriptions purchased with credit car=
+d, PayPal, or via an Android device will not renew after today.</p>
+
+          </div></td></tr><tr><td style=3D"word-break:break-word;font-size:=
+0px;padding:10px 25px;padding-top:20px;" align=3D"center"><table role=3D"pr=
+esentation" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:se=
+parate;" align=3D"center" border=3D"0"><tbody><tr><td style=3D"border:none;=
+border-radius:3px;color:white;cursor:auto;padding:15px 19px;" align=3D"cent=
+er" valign=3D"middle" bgcolor=3D"#5865f2"><a href=3D"https://click.discord.=
+com/ls/click?upn=3Du001.a0NJ38DJJG1sulNx5wS1jgDjoWg2e6MYtyjQrcwem-2Bug-2BDP=
+gV1JGwVSlIAnAGKG-2B4e2b_Ri6LPfp9N-2BL1Wu1ovWs4Pu-2BdydOb2tbrgOl3esHOVHRv0Gz=
+N0Q75-2BK-2Bx4WLDNwyPob8AF39-2B40baN9dfgO5SVE5clzMtE3quhcsj8OOekvEwaVu8SsGW=
+pwxfOeJ98gHCG-2FlF9O3tEBs6yu-2B8uqyaxy0ACIHUxYlPKhuWuth-2Bu3ZpQy8eJCBN4vwRF=
+gvDY18-2BiLC2QjtuLc8xsxJJoQsFX8BEo1sjiOTHmoP4Xyi1CV6CrJELoW2jPbyCG1Sn-2FF-2=
+Fp-2BtfZ-2F0MWpK4DoaNcvOCl3w-3D-3D" style=3D"text-decoration:none;line-heig=
+ht:100%;background:#5865f2;color:white;font-family:Ubuntu, Helvetica, Arial=
+, sans-serif;font-size:15px;font-weight:normal;text-transform:none;margin:0=
+px;" target=3D"_blank">
+            Login to Discord
+          </a></td></tr></tbody></table></td></tr><tr><td style=3D"word-bre=
+ak:break-word;font-size:0px;padding:30px 0px;"><p style=3D"font-size:1px;ma=
+rgin:0px auto;border-top:1px solid #DCDDDE;width:100%;"></p><!--[if mso | I=
+E]><table role=3D"presentation" align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" style=3D"font-size:1px;margin:0px auto;border-top:=
+1px solid #DCDDDE;width:100%;" width=3D"640"><tr><td style=3D"height:0;line=
+-height:0;">=C2=A0</td></tr></table><![endif]--></td></tr><tr><td style=3D"=
+word-break:break-word;font-size:0px;padding:0px;" align=3D"left"><div style=
+=3D"cursor:auto;color:#747F8D;font-family:Helvetica Neue, Helvetica, Arial,=
+ Lucida Grande, sans-serif;font-size:13px;line-height:16px;text-align:left;=
+">
+<p>Need help? <a href=3D"https://click.discord.com/ls/click?upn=3Du001.a0NJ=
+38DJJG1sulNx5wS1jjzYylRfR1dTnRDiglN63M-2BMCClfzJfrsZtMYvRMSOpubXgqn3QOXIgl2=
+Qki904cEg-3D-3DVKbJ_Ri6LPfp9N-2BL1Wu1ovWs4Pu-2BdydOb2tbrgOl3esHOVHRv0GzN0Q7=
+5-2BK-2Bx4WLDNwyPA-2FzS7PPLazBksOWKEKxs4MdapQa508f1VNKDY1b1C4Vm7Adt92KmckEU=
+898qS3otERXpWnkhGiKTktfiuFpSD3d3TFNu2osQxNkpp7uvGANlIOdHFB5eFMCVzsFJH9LCBsM=
+pLsCy3qrKAzo-2B-2FKbbbs3oIZei9eM6LSnegb3R-2BsyinQ-2BD-2F5jee7YR-2FH5puGAsZS=
+TcdhiKh0m5eZRT9imMvA-3D-3D" style=3D"font-family: Helvetica Neue, Helvetica=
+, Arial, Lucida Grande, sans-serif;color: #5865f2;">Contact our support tea=
+m</a> or hit us up on X <a href=3D"https://click.discord.com/ls/click?upn=
+=3Du001.a0NJ38DJJG1sulNx5wS1jj3tSd0wO7l0RMa-2Fg4oVt1Y-3DzQf1_Ri6LPfp9N-2BL1=
+Wu1ovWs4Pu-2BdydOb2tbrgOl3esHOVHRv0GzN0Q75-2BK-2Bx4WLDNwyPDqgUkosI0BmPJawZb=
+-2F8MZNw-2BeTNOazB5yWrvP6khIQfz8SJ508dArbhHeyeDkGBHJaG-2Bsdxd87Q16efQdfEjTU=
+XtTsNUGusQGZ77e8Lt0fXOfqxHqyyKtLUZ0IETmKBlpRTcH53Y336DeygK0tiW3IeG0IhPEDXNS=
+OZek4mHDv00CcxG6QOUNOmZrSXEawrJYNIW6tFTCkVbHm9VIAAJ-2BQ-3D-3D" style=3D"fon=
+t-family: Helvetica Neue, Helvetica, Arial, Lucida Grande, sans-serif;color=
+: #5865f2;">@discord</a>.<br>
+Want to give us feedback? Let us know what you think on our <a href=3D"http=
+s://click.discord.com/ls/click?upn=3Du001.a0NJ38DJJG1sulNx5wS1joI9Fqppk-2F0=
+J2T5Y6xRzgVmFjYYBJG4huhnJGbyj2T7m1bSh_Ri6LPfp9N-2BL1Wu1ovWs4Pu-2BdydOb2tbrg=
+Ol3esHOVHRv0GzN0Q75-2BK-2Bx4WLDNwyPAtsPljLaQiuH-2FCw93F5XYujDnrNYGVjDJQl51F=
+y8BYKqYUreV3OqR23cGik6vGdptiI9fmTEICC9g66NiMGoqxavhrcWgQXopW22QDdE5YBaQLhRB=
+thCOfO-2BOuDxTP5nacXJwUNOjEpZDqEhKR3bIp6-2BqJWIb-2BZAdJvVLY3lLMUuCQeSQC-2FE=
+VEPeJXXxeeIg86A1-2BLsExCy-2BpIWDbQXIzA-3D-3D" style=3D"font-family: Helveti=
+ca Neue, Helvetica, Arial, Lucida Grande, sans-serif;color: #5865f2;">feedb=
+ack site</a>.</p>
+
+</div></td></tr></tbody></table></div><!--[if mso | IE]>
+      </td></tr></table>
+      <![endif]--></td></tr></tbody></table></div><!--[if mso | IE]>
+      </td></tr></table>
+      <![endif]-->
+      <!--[if mso | IE]>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"640" align=3D"center" style=3D"width:640px;">
+        <tr>
+          <td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;">
+      <![endif]--></div><div style=3D"margin:0px auto;max-width:640px;backg=
+round:transparent;"><table role=3D"presentation" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"font-size:0px;width:100%;background:transparent;" align=
+=3D"center" border=3D"0"><tbody><tr><td style=3D"text-align:center;vertical=
+-align:top;direction:ltr;font-size:0px;padding:20px 0px;"><!--[if mso | IE]=
+>
+      <table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0"><tr><td style=3D"vertical-align:top;width:640px;">
+      <![endif]--><div aria-labelledby=3D"mj-column-per-100" class=3D"mj-co=
+lumn-per-100 outlook-group-fix" style=3D"vertical-align:top;display:inline-=
+block;direction:ltr;font-size:13px;text-align:left;width:100%;"><table role=
+=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" border=
+=3D"0"><tbody><tr><td style=3D"word-break:break-word;font-size:0px;padding:=
+0px;" align=3D"center"><div style=3D"cursor:auto;color:#99AAB5;font-family:=
+Helvetica Neue, Helvetica, Arial, Lucida Grande, sans-serif;font-size:12px;=
+line-height:24px;text-align:center;">
+      Sent by Discord =E2=80=A2
+      <a href=3D"https://click.discord.com/ls/click?upn=3Du001.a0NJ38DJJG1s=
+ulNx5wS1jg47LNijrYlxYHgEj-2F4b07UMFx-2FY1i3YU2fQrHXY43ACmdTf_Ri6LPfp9N-2BL1=
+Wu1ovWs4Pu-2BdydOb2tbrgOl3esHOVHRv0GzN0Q75-2BK-2Bx4WLDNwyPeQVQd623P8Cquq5zt=
+sodqHoPi082dRWixTJySMjSepvfJ7YHJa-2BY1hXwEuzbH27Uxqx5dqHAMCySXrVs-2B8scudqR=
+H-2BcO1-2FMp2Id4Boh5EA63I-2ByoU378Vz-2F0eVRndf0NA21-2BAHuKjN1hlLWVBDEVIOGDg=
+hpVtVUOe4MuYiDxnORtQcTiTDCARSrs0W8J3qi4Kq50DEpyJxrm3XRTgxYokA-3D-3D" style=
+=3D"color:#1EB0F4;text-decoration:none;">Check Our Blog</a>
+      =E2=80=A2 <a href=3D"https://click.discord.com/ls/click?upn=3Du001.a0=
+NJ38DJJG1sulNx5wS1jj3tSd0wO7l0RMa-2Fg4oVt1Y-3DKJAu_Ri6LPfp9N-2BL1Wu1ovWs4Pu=
+-2BdydOb2tbrgOl3esHOVHRv0GzN0Q75-2BK-2Bx4WLDNwyPsLEAcX9fWFBw5J7DVO0dpREL44J=
+h8w8WkUY9CQ7EFN9PeDU6dZ8w8MrSmfC7cpuNBJ358WDt54XB6W-2FUSOyWktxmISt-2BivNSg4=
+2GVQ0p1Xc23hYIDSQAnCY4LEzqfsb8KV9RzAiwlxLuFAFDkdWrlOXzrxxBaxS5Hpg0TlPHKxs-2=
+FWXIrfWl3bJ4463QtxKAIhYkPwKmCSciy-2FbnLAWslBg-3D-3D" style=3D"color:#1EB0F4=
+;text-decoration:none;">@discord</a>
+    </div></td></tr><tr><td style=3D"word-break:break-word;font-size:0px;pa=
+dding:0px;" align=3D"center"><div style=3D"cursor:auto;color:#99AAB5;font-f=
+amily:Helvetica Neue, Helvetica, Arial, Lucida Grande, sans-serif;font-size=
+:12px;line-height:24px;text-align:center;">
+      444 De Haro Street, Suite 200, San Francisco, CA 94107
+    </div></td></tr><tr><td style=3D"word-break:break-word;font-size:0px;pa=
+dding:0px;" align=3D"left"><div style=3D"cursor:auto;color:#000000;font-fam=
+ily:Helvetica Neue, Helvetica, Arial, Lucida Grande, sans-serif;font-size:1=
+3px;line-height:22px;text-align:left;">
+      <img src=3D"https://discord.com/api/science/1437005395209228398/1ec5f=
+233-633f-41a4-99d9-a5b12a8c6d5d.gif?properties=3DeyJlbWFpbF90eXBlIjogImFjY2=
+91bnRfc2NoZWR1bGVkX2Zvcl9kZWxldGlvbiJ9" width=3D"1" height=3D"1">
+    </div></td></tr></tbody></table></div><!--[if mso | IE]>
+      </td></tr></table>
+      <![endif]--></td></tr></tbody></table></div><!--[if mso | IE]>
+      </td></tr></table>
+      <![endif]--></div>
+<img src=3D"https://click.discord.com/wf/open?upn=3Du001.9-2BBJ-2FGPYQwysfK=
+fg2xJ154Md0dc1yrhG9OAYxsfASAtPetvTxY6vAqDVlIpVz3HFWAAIOIsRze3X2RJBaJnM2pX-2=
+BQsheUIyBdNFIQAmiGEMEM6dozm0eBXvbr5wDA3vYotFhWV42Pl-2B5Xawrw-2FwqYL4KYmoU6j=
+H1F78zOnAsfPco17kzyh1oqc73yXaOHga-2BVl4OVbOPmE4wQpiKUB3oUS-2Fm9-2FnmhKVDxb8=
+jc3-2F-2B5P9oGEyFj1TcdyoaB78mm0YIj7acWHtXDJ-2BdqZm6bP91LS5mH-2BEiKcVjBUyg6m=
+JvXEg-3D" alt=3D"" width=3D"1" height=3D"1" border=3D"0" style=3D"height:1p=
+x !important;width:1px !important;border-width:0 !important;margin-top:0 !i=
+mportant;margin-bottom:0 !important;margin-right:0 !important;margin-left:0=
+ !important;padding-top:0 !important;padding-bottom:0 !important;padding-ri=
+ght:0 !important;padding-left:0 !important;"/></body>
+</html>
+--6efaae23e4d9af26b9e83451c15e47f4677d3217a5bcba79cac1eaac6d6c--

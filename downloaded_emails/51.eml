@@ -1,0 +1,459 @@
+Delivered-To: ckoalman195@gmail.com
+Received: by 2002:a05:7011:c14d:20b0:52e:c02a:5a3a with SMTP id o13-n2csp1075660mdu;
+        Wed, 24 Jun 2026 20:59:26 -0700 (PDT)
+X-Received: by 2002:a05:7300:e283:b0:30b:e525:4702 with SMTP id 5a478bee46e88-30c84b876cemr1029429eec.12.1782359966148;
+        Wed, 24 Jun 2026 20:59:26 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1782359966; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HeRjH7thIvZSO1Lg24XbUeMb4nN9cjK8RdqpKiHDCwB9v0koUW1AvRINtUQs3eX3Xy
+         O9HoqqMX7T6RHvR5JrkJ/WXJG6tKQGhdUHnFGfMYamaOo1FfAWStkEsOaEaPuFvbxqSw
+         HYmLCNJJ2zzJ5NvlwH/1W8G4PiAEbbYEvHfU5ut1yl24q3e/tTsEte+/udmlRAZ4EKr8
+         5/wmn1dk10Dr1g6L1a9EWKVyJBJOEf9vHYX0NYTrgIlTeSUPo4BZmRPBWU2kMvfoqcVv
+         Q14yIlsPWRmIQRzf4C+jZWUd7tDlJ8LNO/qTJOY3zGjBAMPQH7eUOmALNYnTSABFiiTZ
+         Sq+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:from:subject:message-id:gmsai:feedback-id:date:mime-version
+         :dkim-signature;
+        bh=fErq1VhgeoTh30DIko9BF1e7/vPyu+pNbQuLpf8FSEU=;
+        fh=kzF5hKcJzpNhqEN6l/0QGI0vgsu0kiqpWRJSQGlis1g=;
+        b=qGTDaVKqI7sqwB75uCYY20VDr5ODdFVovBcuXz7U2frge1zaQhu25e4EeRX6u6aJya
+         G1buIDBY22SFJplnTxDEAASxK3TKWQJl87eiqWxiaqsNt5oS/JA6wOvCn/GQEgs9qWCe
+         eHI29PakuFvathUKZtPAo+Fhxer3T87bi5M1i8PDZLQMzUG1sBoUErEyHnPEjZLQopOJ
+         rTMCffdhlSQgwoRJF7v5TGaaorSXNzk7E1/HrcF57jdWb2v8L9iEfdSpzMt2//0nHTmd
+         TeJMWLI/JKhfQlSnO3Ji11dtxwadhzmSsYyMp80tWTarT9rzeQLigM7BTpvOgikZDhV8
+         qpPA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20251104 header.b=Yexe6lhh;
+       spf=pass (google.com: domain of 3nac8ag4kczgaiiafy-hilyjfsaiiafy.wigweiufguhv3zagucf.wig@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3nac8ag4KCzgaiiafY-hilYjfsaiiafY.WigWeiUfgUhv3zagUcf.Wig@scoutcamp.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <3nac8ag4KCzgaiiafY-hilYjfsaiiafY.WigWeiUfgUhv3zagUcf.Wig@scoutcamp.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id 5a478bee46e88-30c8b39a4b5sor10388eec.16.2026.06.24.20.59.26
+        for <ckoalman195@gmail.com>
+        (Google Transport Security);
+        Wed, 24 Jun 2026 20:59:26 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3nac8ag4kczgaiiafy-hilyjfsaiiafy.wigweiufguhv3zagucf.wig@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20251104 header.b=Yexe6lhh;
+       spf=pass (google.com: domain of 3nac8ag4kczgaiiafy-hilyjfsaiiafy.wigweiufguhv3zagucf.wig@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3nac8ag4KCzgaiiafY-hilYjfsaiiafY.WigWeiUfgUhv3zagUcf.Wig@scoutcamp.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=pass header.i=@gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20251104; t=1782359965; x=1782964765; dara=google.com;
+        h=to:from:subject:message-id:gmsai:feedback-id:date:mime-version:from
+         :to:cc:subject:date:message-id:reply-to;
+        bh=fErq1VhgeoTh30DIko9BF1e7/vPyu+pNbQuLpf8FSEU=;
+        b=Yexe6lhhELJNiGRVdFd1oSw3rvrzIa17/eH7LNIZRhPRnz4ExDEBdZ8x6RD1ysuCWV
+         DmKgtimjpLRuJyPH/6kDYWu54jNQ+Nav1rdSt3n28+jxuvUXt9pfUSoJ6NZqoX1NyrJB
+         oHKx6EEsrvJwPc5l2+XwNgDMJ1eKWoLTSg/e/HHzNUFBsLU5kVPN+f/7Y+3EgTyG3ddC
+         KhbYUYAhShn4WNTGsJmGK2etct3lozz8st2geX0wQhgD+pCvDrE/6Ji4vxRVz2oAjcqr
+         H5u+kcj1FANfe14irBog7QiTpjvnhxYvK4nFBf+alrCVPNMVPGyT5iJ+qLyB0EKcMsPq
+         cOeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1782359966; x=1782964766;
+        h=to:from:subject:message-id:gmsai:feedback-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=fErq1VhgeoTh30DIko9BF1e7/vPyu+pNbQuLpf8FSEU=;
+        b=D1hYeRTRrpTqeg15ZxZKsooc3POOFhgycEB/1xPTM60tPq8qYzA4UBP2wJ9f5Ljz/2
+         xmZw9mSEkeIc9PoeCsqoYi+NeIHYNz1XSjwzg6oIT4XMUokM3dpu+lrhhepZMO+plJS0
+         hURBPPZROsB3Kip3AgEpVCCqgQy8wj1A6UzYlcbwcMFZCWt1TPx+o5wWskQLy7gxJJh3
+         1KY66KfVmCIIr0JJZ1seZRqKickvO5tRORiBh6mNMXzjFmqIhDLHHdk/hOf60W7InJgV
+         faU8lcTTaFNA06GixLqQ0JolcnqiHiSWL1QAQtwsBSrfFzV1tmO2iJqv4BfnkHiCE+O5
+         QF9A==
+X-Gm-Message-State: AOJu0YxWtP4By5KT3rY+AthSkd73gG8oKI7XNcZHAEVbFiP0nAnS4sWv
+	hWVCZwnhWLxPOsSpJ9YKLo5duvLARiiOa6Rlze8YHitp/FJPFM/MKx/Mjzpx
+MIME-Version: 1.0
+X-Received: by 2002:a05:7022:699e:b0:136:d029:459 with SMTP id
+ a92af1059eb24-139dbb906f0mr947604c88.22.1782359965852; Wed, 24 Jun 2026
+ 20:59:25 -0700 (PDT)
+Date: Wed, 24 Jun 2026 20:59:25 -0700
+Feedback-ID: P77029e45cd-0:C3847188797:M111223559-en:gamma
+gmsai: true
+X-Google-Notification-Metadata: CgISAA
+X-Notifications: 427d2f013ace0000
+X-Notifications-Bounce-Info: AShsMT9PEdwdWhKxo09lk0Qmoo9G46005uKc4Y3_-GPvttqt9xu6Q3KR3obiC4SRnsPb5FOXI4_WugkyzjUKZOFC7XT6Kr6k_At00ULhmPuRJ1HD1ZrBUGa03PY1T75_jfFYjt4Mt_DQ1lDGvzHttw2qAnrBG4fUUg8wHh8EA9M1Y-2dQPU_5h--5AGRCKilB4WLGV2ajHf8K5VQxeV5txMSeuzhTUzQhxHgRpKbfTLm7EAzZtkCMrMCvDYTw5jHI-PXq7szgZgW07HSJe_QbuH5FCeVU6FZXdDBCcb06ZJnhmN2jGeYeQnico3tT6qwzxqD2zYxD6xf3k0zdPRbSmiFEGMjVBoT-SfoF7fPQQmo7VniyGfhmO_xIN4n58tiWbFycieqI-9nYQPQr0N0VWE6LSYWu6PcmBD9jOR8UTh460Ws3Ph7j8MLvu9rjCpIhqWWI3W_IRIW8x34pCXsb5QhVhIh3tJosqJBVUKatqx7aOAKBPh8AxLNUuMNQQhoirqYTd7u0gFAGjTEydi3OiruMQEFDMnnSivAoHTFvgkjqz2W-82Lq6Bn6bKZItiriTUBB2DnxBYXH5_Ndq_Iaive9zm8rj5Q6_JOpnSd50rxLFpzNjAwNjA0MDQxNTM1NTk2OTMzMg
+Message-ID: <53c3da26564ba79be5c1bc8edbf4e443257a21a3-20400046-613148321@google.com>
+Subject: Find out more about our updated Terms of Service
+From: Google <google-noreply@google.com>
+To: ckoalman195@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000a0648406550c0484"
+
+--000000000000a0648406550c0484
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+Y2tvYWxtYW4xOTVAZ21haWwuY29tDQoNCkV2ZXJ5IGNvdXBsZSBvZiB5ZWFycywgd2UgdXBkYXRl
+IG91ciBUZXJtcyBvZiBTZXJ2aWNlLiBXZSB3YW50ZWQgdG8gbGV0IHlvdSAgDQprbm93IGFoZWFk
+IG9mIHRpbWUgdGhhdCB0aGUgbmV4dCB1cGRhdGUgd2lsbCBiZSBvbiAzMCBKdWx5IDIwMjYuDQoN
+ClRoZXNlIGNoYW5nZXMgd29uJ3QgYWZmZWN0IHRoZSB3YXkgdGhhdCB5b3UgdXNlIG91ciAgDQo8
+aHR0cHM6Ly9jLmdsZS9BT1B5REtUaU9hSE9IZzd1aEdEeXc4SG9hem5vbjNIblVWRlhhQnVzbndY
+MXVaajVYQ0xpMnlaMlNxSzdZdW5pejVPRHFrVVhSZFdMSWg2ZHlIMUZ0cDFBVl9SeFh2dHIyVzQ5
+cHZGNU9YbTJkZ2VsNHlLeEliRHIxU0hjUERzR2Q3MUtxTjZ2YmNTYWhUR0JmYkM5LVdiUmRPclNW
+UUFIR2ZmVklzcWZyVm9NWHA0X1NzTXlHaHd5Zi1NbmdXNGVjMTFjYlhmc2s1QVczejdsRTFHeEZl
+SW5DbWNSZGhsZW5yX2RrUzF0STIxeG9nRUFnTjIzdm5hU204dkpGa2VDWTVxamFGNl9yRjJqWVpX
+WlY5b1d4dldZeXc+c2VydmljZXMsICANCmJ1dCB0aGV5IHNob3VsZCBoZWxwIG1ha2UgaXQgZWFz
+aWVyIGZvciB5b3UgdG8gdW5kZXJzdGFuZCB3aGF0IHRvIGV4cGVjdCAgDQpmcm9tIEdvb2dsZSDi
+gJMgYW5kIHdoYXQgd2UgZXhwZWN0IGZyb20geW91IOKAkyBhcyB5b3UgdXNlIG91ciBzZXJ2aWNl
+cy4NCg0KWW91IGNhbiByZXZpZXcgdGhlICANCjxodHRwczovL2MuZ2xlL0FPUHlES1NqWHVUY09O
+VUdvYXRNTkJpRENQeUZCb0lNZ0lqcFJ6NG04em9ZYTdnWHMydktmM1FjQzBWazF6bXRBX1YxcG1O
+bjFTdG9jOUY4bnI0MF84dFRieUdNV1ZhQ3Z4amlaeVRldml5NFVvd2NhSjdPZlZMcFJpeXNRWDJF
+ZzI1ZEdlTElaWWx1YXE2Z21nTXNqRlprS1NpMlFIV044RjlNWkZveVdCeTFvdDQteDlhQk4tOHFF
+aktoVE0yOGxkcE04UFZRRFpJdjlhMHNyamZSWGRnNGJ2ZnB2ZlpUOExrSDJGZm50TTZFU2Zodng1
+QmU1UEFjY3J3QTR3VmkxZkNBRDFReTZCemc+bmV3ICANCnRlcm1zIGhlcmUuIElmIHlvdSdyZSBi
+YXNlZCBpbiB0aGUgRXVyb3BlYW4gRWNvbm9taWMgQXJlYSAoRUVBKSBvciAgDQpTd2l0emVybGFu
+ZCwgd2UndmUgYWxzbyBwcm92aWRlZCBhICANCjxodHRwczovL2MuZ2xlL0FPUHlES1RTMmdMU2xB
+VkxPS2dBV0dhXzZkZHNXWlRZUjFQM01KbHg3WmtaWnY5Ni1PdUN0blBRdGJWYVpJMVMteUNMdkV6
+Q2c3UjI0RklwNXhQQmN6TXFEdERFeDVuSDcyVTZKOHBsVjdBTVUyRWVoM1RoTjQ4YjFWTEJjNmUt
+Uk1UT2E1Z09CNU9CSWpVV2lwekM3UzZZZGxFUksyOWpOelQwMnh1SkpTZlVtNDlFdXBBVXkzYUdo
+X3IyMFI0TjR3X0RPRTF0LW5fZ2FrTmVOcWxwdUZia29BY09sQ2dCcEY1YmNNbjFzeVo3RG5sa1JX
+QmdsaDdpVVJFS2d5d1NkOF93d2lJUi0xRE1KZz5zdW1tYXJ5ICANCm9mIHRoZSBrZXkgY2hhbmdl
+cyB0byB0aGUgRUVBIHZlcnNpb24gb2Ygb3VyIHRlcm1zLg0KDQpBdCBhIGdsYW5jZSwgaGVyZSdz
+IHdoYXQgdGhpcyB1cGRhdGUgbWVhbnMgZm9yIHlvdToNCg0KSW4gZ2VuZXJhbDoNCg0KV2UgYWRk
+ZWQgYSBzZWN0aW9uIHRvIGhlbHAgeW91IGJldHRlciB1bmRlcnN0YW5kIHdoeSBvdXIgc2Vydmlj
+ZXMgbWF5ICANCmFjY2VzcyB0aGUgSW50ZXJuZXQgd2hlbiBub3QgYWN0aXZlbHkgZW5nYWdlZCBh
+bmQgdG8gZW5jb3VyYWdlIHlvdSB0byBjaGVjayAgDQp5b3VyIEludGVybmV0IHNlcnZpY2UgcGxh
+biBhbmQgeW91ciBkZXZpY2UgYW5kIG5ldHdvcmsgc2V0dGluZ3MsIGFzIGVhY2ggb2YgIA0KdGhv
+c2UgbWF5IGFmZmVjdCB5b3VyIGNvc3RzLg0KDQpXZSB1cGRhdGVkIGFuZCBjbGFyaWZpZWQgb3Vy
+IFNldHRsaW5nIGRpc3B1dGVzLCBnb3Zlcm5pbmcgbGF3IGFuZCBjb3VydHMgIA0Kc2VjdGlvbi4N
+Cg0KV2UgbWFrZSBpdCBjbGVhcmVyIGhvdyB2YXJpb3VzIHNlY3Rpb25zIGluIG91ciB0ZXJtcyBy
+ZWxhdGUgdG8gZWFjaCBvdGhlci4NCg0KSWYgeW91J3JlIGJhc2VkIGluIHRoZSBFRUE6DQoNCklu
+IGFkZGl0aW9uIHRvIHRoZSBjaGFuZ2VzIGluIHRoZSBJbiBnZW5lcmFsIHNlY3Rpb24sIHdlIHVw
+ZGF0ZWQgdmFyaW91cyAgDQpzZWN0aW9ucyB0byByZWZsZWN0IHRoZSBsYXRlc3QgRUVBIGxhd3Mg
+YW5kIHJlZ3VsYXRpb25zIHRoYXQgYXBwbHkgdG8gb3VyICANCnNlcnZpY2VzLCBpbmNsdWRpbmc6
+DQoNCkdvb2dsZSdzIG9ibGlnYXRpb24gdG8gbWFrZSBsZWdhbGx5IHJlcXVpcmVkIHVwZGF0ZXMg
+dG8gb3VyIGRpZ2l0YWwgIA0KY29udGVudCwgc2VydmljZXMgYW5kIGdvb2RzLg0KDQpBIG5ldywg
+b25saW5lICd3aXRoZHJhd2FsIGJ1dHRvbicgaW4gdGhlIEVFQSBpbnN0cnVjdGlvbnMgb24gd2l0
+aGRyYXdhbCAgDQpzZWN0aW9uLg0KDQpXZSBhbHNvIHJlbW92ZWQgdGhlIEhhbmRsaW5nIHJlcXVl
+c3RzIGZvciB5b3VyIGRhdGEgc2VjdGlvbiwgYmVjYXVzZSB3ZSdyZSAgDQpjZW50cmFsaXNpbmcg
+b3VyIGRhdGEgZGlzY2xvc3VyZSBsYW5ndWFnZSBvbiBvdXIgIA0KPGh0dHBzOi8vYy5nbGUvQU9Q
+eURLUTc2dlhaT0o4S1U0UEpsVGh4aV9hZGdBSFJsMEtBQzBYZWdBME9KZTVJdHY5QzAxT0NJeVFG
+TXJFRnFIY0ZaRGsxeFROeDVROVlsY3c0cFVpOVUyZjJWMjlOOXl2a2lReC1yUEVickVfVnFVY09K
+bzgzS2toX0tMdmlrU0F1dEtzalJyRlNXS25uMDZpY2k5ZlZHUDFFVUFoUUtkeU1ydXZuUGw4RWVj
+UWUwUEQ5bGFTXzdiT2txcGNqTUEyVThOX1drZUgtaWp3R3NKTG9XbGNTWmxNa29ITW41Z201UDJS
+UWMzeTdnUG5pcGt3SnRXU1pMZGNILWYzN3hTa3hUblhibkFqM2dEZEV0NlZNNHdSbFlqY1BETWs+
+bWFpbiAgDQpkYXRhIGRpc2Nsb3N1cmUgcG9saWN5IHBhZ2UuDQoNCklmIHlvdSdyZSBiYXNlZCBv
+dXRzaWRlIHRoZSBFRUE6DQoNCkluIGFkZGl0aW9uIHRvIHRoZSBjaGFuZ2VzIGluIHRoZSBJbiBn
+ZW5lcmFsIHNlY3Rpb24sIHdlIGFkZGVkIG5ldyAgDQpkaXNjbG9zdXJlcyBhbmQgZGlzY2xhaW1l
+cnMsIGluY2x1ZGluZyBvbmVzIGFib3V0IEFJIG91dHB1dHMuDQoNCklmIHlvdSdyZSBiYXNlZCBp
+biBJbmRpYSwgd2UgYWxzbyBhZGRlZCBuZXcgcmVwb3J0aW5nIGxhbmd1YWdlIGFib3V0IG91ciAg
+DQpvYmxpZ2F0aW9ucyBpZiB5b3UgdmlvbGF0ZSBhcHBsaWNhYmxlIGxhdy4NCg0KSWYgeW91J3Jl
+IGEgcGFyZW50IG9yIGd1YXJkaWFuIGFuZCB5b3UgYWxsb3cgeW91ciBjaGlsZCB0byB1c2UgdGhl
+ICANCnNlcnZpY2VzLCBwbGVhc2UgcmV2aWV3IHRoZSB1cGRhdGVzIHRvIG91ciB0ZXJtcyB3aXRo
+IHlvdXIgY2hpbGQgYW5kIGhlbHAgIA0KdGhlbSBkZWNpZGUgd2hldGhlciB0aGV5IG5lZWQgdG8g
+bWFrZSBhbnkgY2hhbmdlcyB0byB0aGVpciBhY2NvdW50LiBQbGVhc2UgIA0KcmVtZW1iZXIgdGhh
+dCB0aGVzZSB0ZXJtcyBhcHBseSB0byB5b3UgYW5kIHRoYXQgeW91J3JlIHJlc3BvbnNpYmxlIGZv
+ciB5b3VyICANCmNoaWxkJ3MgYWN0aXZpdHkgb24gdGhlIHNlcnZpY2VzLg0KDQpJZiB5b3UgZG9u
+J3QgYWdyZWUgdG8gdGhlIG5ldyB0ZXJtcywgeW91IHNob3VsZCByZW1vdmUgIA0KPGh0dHBzOi8v
+Yy5nbGUvQU9QeURLVENMV0dJZGR1UlMxRzMzSWFfTnNXbWxjUDlsYVJJWjRxQnhOVTVFMll2NkxH
+d2d6RFV0WlB0anNXaTlCMXllYndpa2p3eEg2T3VjNVMyclBycTNTclJOeXNDX2p0amlnT0xGZld6
+SW9PZEFOMGgwcXFEVEFQSzRHSkZUVUJ1MTQ3UnJnLVJkbTdDUWdPOVZsNFhDNHdiT01IeWNpM1Fs
+UEJuNHhSRW9uYldpMDNMNWtjMi1iS05OOC1DVUVjMlVSa3NrWDVXSi13WmpuSkUxMWNjTkxUcEJo
+THpXV24xYlZZODlfeHp3WURSaXVSOHQtT2ZhZFZVWWRmT3JKakxrbG41a0JRb0xRMDJ4ekRwSFlz
+ZXZFcVpRR0c0amZSZFp0TEZmWW5XQmo5Q3dhSW8+eW91ciAgDQpjb250ZW50IGFuZCBzdG9wIHVz
+aW5nIHRoZSBzZXJ2aWNlcy4gWW91IGNhbiBhbHNvIGVuZCB5b3VyIHJlbGF0aW9uc2hpcCAgDQp3
+aXRoIHVzIGF0IGFueSB0aW1lLCB3aXRob3V0IHBlbmFsdHksIGJ5ICANCjxodHRwczovL2MuZ2xl
+L0FPUHlES1RfTzU1RGNEdFR1eXJSNzhqRjBkQTBjUkl5My00YWRFZ2ZXWlp5eUZJLUtMMTNzeHow
+MjlMVFlsYzVxUVdJZEJfNXhqUllEZzJKT2ZoRUkyQnBkSmd3STdMZlVPUnY1a1E2SzU4MXFoZlRS
+RU1pTXdBY2hBeVB6OGVRMzA1RFE1aWo4VndDaThTUTVWU2dEUlJBc2h6MDRJQ1VWazBDWXBpQjZp
+aU1kQTU1ems5X3FMMEFHcjJzV2pkM0NYbEZaQjdXb3JpVHVwNE5OQWlNNlFicjVFZDFrdVZweXZ5
+Vl9XN2JZUkUxRFIzb3dGM1hfX0txMkpiQnhKbjlCX0lTbWtyY3ZMNGkyUE16SmNjbVdsbHJ2UT5j
+bG9zaW5nICANCnlvdXIgR29vZ2xlIEFjY291bnQuDQoNClRoYW5rIHlvdSBmb3IgdXNpbmcgR29v
+Z2xlIHNlcnZpY2VzIQ0KDQrCqSAyMDI2IEdvb2dsZSBMTEMgMTYwMCBBbXBoaXRoZWF0cmUgUGFy
+a3dheSwgTW91bnRhaW4gVmlldywgQ0EgOTQwNDMNCg0KWW91IGhhdmUgcmVjZWl2ZWQgdGhpcyBl
+bWFpbCB0byB1cGRhdGUgeW91IGFib3V0IGltcG9ydGFudCBjaGFuZ2VzIHRvICANCkdvb2dsZSdz
+IFRlcm1zIG9mIFNlcnZpY2UuDQo=
+--000000000000a0648406550c0484
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html xmlns:v=3Durn:schemas-microsoft-com:vml xmlns:o=3Durn:=
+schemas-microsoft-com:office:office lang=3Den><head><style>
+*{box-sizing:border-box}body{margin:0;padding:0}a[x-apple-data-detectors]{c=
+olor:inherit!important;text-decoration:inherit!important}#MessageViewBody a=
+{color:inherit;text-decoration:none}p{line-height:inherit}.desktop_hide,.de=
+sktop_hide table{mso-hide:all;display:none;max-height:0;overflow:hidden}.im=
+age_block img+div{display:none}sub,sup{font-size:75%;line-height:0}#convert=
+ed-body .list_block ol,#converted-body .list_block ul,.body [class~=3Dx_lis=
+t_block] ol,.body [class~=3Dx_list_block] ul,u+.body .list_block ol,u+.body=
+ .list_block ul{padding-left:20px} @media (max-width:590px){.mobile_hide{di=
+splay:none}.row-content{width:100%!important}.stack .column{width:100%;disp=
+lay:block}.mobile_hide{min-height:0;max-height:0;max-width:0;overflow:hidde=
+n;font-size:0}.desktop_hide,.desktop_hide table{display:table!important;max=
+-height:none!important}.row-1 .column-1 .block-1.image_block td.pad{padding=
+:0 0 0 15px!important}}
+</style></head><body dir=3Dltr class=3Dbody style=3Dbackground-color:#fafaf=
+a;margin:0;padding:0;-webkit-text-size-adjust:none;text-size-adjust:none>
+<title></title><meta http-equiv=3DContent-Type content=3D"text/html; charse=
+t=3Dutf-8"><meta name=3Dviewport content=3Dwidth=3Ddevice-width,initial-sca=
+le=3D1><!--[if mso]>
+<xml><w:WordDocument xmlns:w=3D"urn:schemas-microsoft-com:office:word"><w:D=
+ontUseAdvancedTypographyReadingMail/></w:WordDocument>
+<o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch><o:AllowPNG/=
+></o:OfficeDocumentSettings></xml>
+<![endif]--><!--[if !mso]><!--><link href=3Dhttps://fonts.googleapis.com/cs=
+s?family=3DRoboto:400,500,600,700;display=3Dswap rel=3Dstylesheet type=3Dte=
+xt/css><link href=3Dhttps://fonts.googleapis.com/css?family=3DGoogle+Sans+T=
+ext:400,500,700%7CRoboto:400,500,700;display=3Dswap rel=3Dstylesheet type=
+=3Dtext/css><link href=3Dhttps://fonts.googleapis.com/css?family=3DGoogle+S=
+ans:400,500,600,700%7CRoboto:400,500,600,700;display=3Dswap rel=3Dstyleshee=
+t type=3Dtext/css><!--<![endif]--><!--[if mso ]><style>sup, sub { font-size=
+: 100% !important; } sup { mso-text-raise:10% } sub { mso-text-raise:-10% }=
+</style> <![endif]--><table class=3Dnl-container width=3D100% border=3D0 ce=
+llpadding=3D0 cellspacing=3D0 role=3Dpresentation style=3Dmso-table-lspace:=
+0;mso-table-rspace:0;background-color:#fafafa><tbody><tr><td><table class=
+=3D"row row-1" align=3Dcenter width=3D100% border=3D0 cellpadding=3D0 cells=
+pacing=3D0 role=3Dpresentation style=3Dmso-table-lspace:0;mso-table-rspace:=
+0><tbody><tr><td><table class=3Drow-content align=3Dcenter border=3D0 cellp=
+adding=3D0 cellspacing=3D0 role=3Dpresentation style=3D"mso-table-lspace:0;=
+mso-table-rspace:0;border-radius:0;color:#000;width:570px;margin:0 auto" wi=
+dth=3D570><tbody><tr><td class=3D"column column-1" width=3D50% style=3Dmso-=
+table-lspace:0;mso-table-rspace:0;font-weight:400;text-align:left;padding-b=
+ottom:20px;padding-left:35px;padding-right:35px;padding-top:20px;vertical-a=
+lign:middle><table class=3D"image_block block-1" width=3D100% border=3D0 ce=
+llpadding=3D0 cellspacing=3D0 role=3Dpresentation style=3Dmso-table-lspace:=
+0;mso-table-rspace:0><tbody><tr><td class=3Dpad style=3Dwidth:100%;padding-=
+right:0;padding-left:0><div class=3Dalignment align=3Dleft><div style=3Dmax=
+-width:75.25px><img src=3Dhttps://ci3.googleusercontent.com/meips/ADKq_Na_B=
+BdWw4xSS1_7W0tRI-DubxDZ-zMFzjRzsAmvUiqb-6gL7Jet5x7E0yEggz3waGJpU7WGwrwsKD6W=
+nXyjJDfHE6ceVQ6TY7Dknt9OK4MdcewBpTNfNIxYzJ_R=3Ds0-d-e1-ft#http://services.g=
+oogle.com/fh/files/emails/updated_google_logo_new.png style=3Ddisplay:block=
+;height:auto;border:0;width:100% width=3D75.25 alt=3D"" title=3D"" height=
+=3Dauto></div></div></td></tr></tbody></table></td><td class=3D"column colu=
+mn-2" width=3D50% style=3Dmso-table-lspace:0;mso-table-rspace:0;font-weight=
+:400;text-align:left;padding-bottom:5px;padding-top:5px;vertical-align:midd=
+le><table class=3D"paragraph_block block-1" width=3D100% border=3D0 cellpad=
+ding=3D10 cellspacing=3D0 role=3Dpresentation style=3Dmso-table-lspace:0;ms=
+o-table-rspace:0;word-break:break-word><tbody><tr><td class=3Dpad><div styl=
+e=3D"color:#5f6368;direction:ltr;font-family:&#39;Google Sans Text&#39;,Rob=
+oto,arial,sans-serif;font-size:14px;font-weight:400;letter-spacing:0;line-h=
+eight:1.2;text-align:right;mso-line-height-alt:17px"><p style=3Dmargin:0>ck=
+oalman195@gmail.com=C2=A0</p></div></td></tr></tbody></table></td></tr></tb=
+ody></table></td></tr></tbody></table><table class=3D"row row-2" align=3Dce=
+nter width=3D100% border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresent=
+ation style=3Dmso-table-lspace:0;mso-table-rspace:0><tbody><tr><td><table c=
+lass=3D"row-content stack" align=3Dcenter border=3D0 cellpadding=3D0 cellsp=
+acing=3D0 role=3Dpresentation style=3D"mso-table-lspace:0;mso-table-rspace:=
+0;background-color:#fff;color:#000;width:570px;margin:0 auto" width=3D570><=
+tbody><tr><td class=3D"column column-1" width=3D100% style=3Dmso-table-lspa=
+ce:0;mso-table-rspace:0;font-weight:400;text-align:left;padding-bottom:5px;=
+padding-top:5px;vertical-align:top><table class=3D"image_block block-1" wid=
+th=3D100% border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation st=
+yle=3Dmso-table-lspace:0;mso-table-rspace:0><tbody><tr><td class=3Dpad styl=
+e=3Dpadding-left:35px;padding-right:35px;padding-top:35px;width:100%><div c=
+lass=3Dalignment align=3Dcenter><div style=3Dmax-width:257px><img src=3Dhtt=
+ps://ci3.googleusercontent.com/meips/ADKq_Naedd9O5dZbKgg_VRWev0iVRw5A_EL23l=
+SD0qHYIbzD6pPnIs0Ai0cJ54Fi_2fTkgOl3YQSZWL30kw3Wg8R5J0DMOfabuh7EfOe42pS0bQlP=
+T2QpRpYKQNI6ii47FoiY8TQboIVxzeJ7p7-YldAya7DR5eOmXG5Wrk6xaELjg=3Ds0-d-e1-ft#=
+https://www.gstatic.com/identity/boq/policies/msa/utos_illustration-d3cb2a7=
+1970d5e9daf2e78a2ee367789.png style=3Ddisplay:block;height:auto;border:0;wi=
+dth:100% width=3D257 alt=3D"" title=3D"" height=3Dauto></div></div></td></t=
+r></tbody></table><table class=3D"paragraph_block block-2" width=3D100% bor=
+der=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=3Dmso-tab=
+le-lspace:0;mso-table-rspace:0;word-break:break-word><tbody><tr><td class=
+=3Dpad style=3Dpadding-bottom:12px;padding-left:35px;padding-right:35px;pad=
+ding-top:25px><div style=3D"color:#3c4043;direction:ltr;font-family:&#39;Go=
+ogle Sans Text&#39;,Roboto,arial,sans-serif;font-size:14px;font-weight:400;=
+letter-spacing:0;line-height:1.5;text-align:left;mso-line-height-alt:21px">=
+<p style=3Dmargin:0>
+Every couple of years, we update our <strong>Terms of Service</strong>. We =
+wanted to let you know ahead of time that the next update will be on <stron=
+g>30 July 2026</strong>.</p></div></td></tr></tbody></table><table class=3D=
+"paragraph_block block-3" width=3D100% border=3D0 cellpadding=3D0 cellspaci=
+ng=3D0 role=3Dpresentation style=3Dmso-table-lspace:0;mso-table-rspace:0;wo=
+rd-break:break-word><tbody><tr><td class=3Dpad style=3Dpadding-bottom:12px;=
+padding-left:35px;padding-right:35px;padding-top:25px><div style=3D"color:#=
+3c4043;direction:ltr;font-family:&#39;Google Sans Text&#39;,Roboto,arial,sa=
+ns-serif;font-size:14px;font-weight:400;letter-spacing:0;line-height:1.5;te=
+xt-align:left;mso-line-height-alt:21px"><p style=3Dmargin:0>
+These changes won&#39;t affect the way that you use our <a href=3Dhttps://c=
+.gle/AOPyDKTF0fOuu0MXhLNykBY-JT8Uhp-zGb1vsAAV2D4HL-AtJ8fw4AD2-0eLq4rAajz-EP=
+XcM1qMHBWZDG5dIIININRCK6kPQSp1d-EBCdQ2E4VV__8VtbGgqF0BudTTVJUSrQDMP2Kg_XhwW=
+lGF3eS_i0T5dEBWxSjfCf4reeVugYUqe1VTz1OAAwGFnEnIDXM1u4MNBYXRniQbh8GCtplJkBs4=
+1u2eFPjJ-80YYLI6UGywn4TIdlCtXuPdZQjTcqKb7_Jfla6A-GahGAhAt8PH2Zgrn5Y4TfplE9G=
+l-0QdEdwSQLrV-AhQ3vLYLiQDg588IQL-G0wXVWmgj8WQcgqQ1l78aGFgbXA6hMUbiO2p1jkqb6=
+pwGnOuIrdQuBa14DIpCr20CC8UKcbSpytrErJr4xdBSGp3Zv2ZkLITSL9-8e6DlGtsNrvdQyHjT=
+1psm_nTusBP3RACKUmBZpAD9tVFbK_zgXrAwB3cDE5a target=3D_self style=3D"text-de=
+coration: underline; color: #1967d2;">services</a>, but they should help ma=
+ke it easier for you to understand what to expect from Google =E2=80=93 and=
+ what we expect from you =E2=80=93 as you use our services.</p></div></td><=
+/tr></tbody></table><table class=3D"paragraph_block block-4" width=3D100% b=
+order=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=3Dmso-t=
+able-lspace:0;mso-table-rspace:0;word-break:break-word><tbody><tr><td class=
+=3Dpad style=3Dpadding-bottom:12px;padding-left:35px;padding-right:35px;pad=
+ding-top:25px><div style=3D"color:#3c4043;direction:ltr;font-family:&#39;Go=
+ogle Sans Text&#39;,Roboto,arial,sans-serif;font-size:14px;font-weight:400;=
+letter-spacing:0;line-height:1.5;text-align:left;mso-line-height-alt:21px">=
+<p style=3Dmargin:0>
+You can review the <a href=3Dhttps://c.gle/AOPyDKTfO-bkcxxTZWmI5vUPsh-ZxqTN=
+4Hc8Z46fF6UOlQM7qBtj5JRjZxFjEHMzMeNkcOmfedSQuEiSgclGuqLKNdvU62MaCyJOlsFMMtt=
+fC6KsfvsenxiDfX3ASWsDu3ShlqRtphxfm185C1SLaOY0L09spAghlFPDthjSycMkkcCzZ5iW2R=
+r5yY2xDDKok-psLWORvPxYU4Htyh-x4JZwYsZrpdwLGJ59fnMwM6e0_PueEHRzUnhUa-rAjFeTX=
+XT_tUV42gT5F53K2FF5fd1UD3sPJ9wD35SetRMAJv8vI8L_pRWCIWUCfIPfHPP-X0Idcb9GWaKF=
+Lrk-6KzictVve1BvZPMM2ZrOW_NKGYst3SW8_ifcQokVhyuZHVZxefwGa3oLVqaAxSwm0XheRrX=
+tCWHc1LaHFOk7zccH_AQlmaVFpwp_wBIpf4kP3AA4i8FxFYlO9RD3Ug target=3D_self styl=
+e=3D"text-decoration: underline; color: #1967d2;">new terms here</a>. If yo=
+u&#39;re based in the European Economic Area (EEA) or Switzerland, we&#39;v=
+e also provided a <a href=3Dhttps://c.gle/AOPyDKTds9NHnPc5yzit1zKu5atb_CAW8=
+2__W6gRvc-MkUIp6dUDfplRgD-fwFOHQ-idqvi7pifv0HrW4QPkZxUgJrBL1KFvYvIu-9MiO_HJ=
+KfPDGtRPPoT1BjBd3XK-Q0ImBVKuOi12eQgAbne-InhfSNPkUWhhAtSxlQ8pY5roELeoVMm-vUO=
+nu8Rq6I8H7PUUaevDFbnWdr8kbYh5__UA5F7EMXH8A2KuLw_puonaMR-WemiOKirM7kXy4hCySP=
+EVmi4D0K2gJr5aZKyE-b2Sw5gmDuD2PvbPPMXyzjp7T39u5MkVo8cRfNizR3pr0321K8uisQ1Fp=
+oyS_FEtIabE-w4o6vP3S4P77TUtMzIpPHvjfs-BX-ToBySnqNGJC_l6pwMywZxSG6RNjSoRqrUI=
+2LGaHelBL4bVIb1Kuz86-4Sc63GIom4o1nW7Nz-JYIEiAx-HCoYYjBKS target=3D_self sty=
+le=3D"text-decoration: underline; color: #1967d2;">summary of the key chang=
+es to the EEA version of our terms</a>.</p></div></td></tr></tbody></table>=
+<table class=3D"paragraph_block block-5" width=3D100% border=3D0 cellpaddin=
+g=3D0 cellspacing=3D0 role=3Dpresentation style=3Dmso-table-lspace:0;mso-ta=
+ble-rspace:0;word-break:break-word><tbody><tr><td class=3Dpad style=3Dpaddi=
+ng-bottom:12px;padding-left:35px;padding-right:35px;padding-top:25px><div s=
+tyle=3D"color:#3c4043;direction:ltr;font-family:&#39;Google Sans Text&#39;,=
+Roboto,arial,sans-serif;font-size:14px;font-weight:400;letter-spacing:0;lin=
+e-height:1.5;text-align:left;mso-line-height-alt:21px"><p style=3Dmargin:0>
+At a glance, here&#39;s what this update means for you:</p></div></td></tr>=
+</tbody></table><table class=3D"list_block block-6" width=3D100% border=3D0=
+ cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=3D"mso-table-lsp=
+ace:0;mso-table-rspace:0;word-break:break-word;color:#3c4043;direction:ltr;=
+font-family:&#39;Google Sans Text&#39;,Roboto,arial,sans-serif;font-size:14=
+px;font-weight:400;letter-spacing:0;line-height:1.5;text-align:left;mso-lin=
+e-height-alt:21px"><tbody><tr><td class=3Dpad style=3Dpadding-bottom:12px;p=
+adding-left:35px;padding-right:35px;padding-top:12px><div style=3Dmargin-le=
+ft:-20px><ul start=3D1 style=3Dmargin-top:0;margin-bottom:0;list-style-type=
+:revert><li aria-level=3D1 style=3DMargin:0><strong>In general: </strong><d=
+iv style=3Dmargin-left:0><ul style=3Dmargin-top:0;margin-bottom:0;list-styl=
+e-type:revert><li aria-level=3D2 style=3DMargin:0>
+We added a section to help you better understand why our services may acces=
+s the Internet when not actively engaged and to encourage you to check your=
+ Internet service plan and your device and network settings, as each of tho=
+se may affect your costs.</li><li aria-level=3D2 style=3DMargin:0>We update=
+d and clarified our <em>Settling disputes, governing law and courts</em> se=
+ction.</li><li aria-level=3D2 style=3DMargin:0>We make it clearer how vario=
+us sections in our terms relate to each other.</li>
+</ul></div></li><li aria-level=3D2 style=3DMargin:0><strong>If you&#39;re b=
+ased in the EEA:</strong><div style=3Dmargin-left:0><ul style=3Dmargin-top:=
+0;margin-bottom:0;list-style-type:revert><li aria-level=3D2 style=3DMargin:=
+0>In addition to the changes in the <em>In general</em> section, we updated=
+ various sections to reflect the latest EEA laws and regulations that apply=
+ to our services, including:<br><div style=3Dmargin-left:0><ul style=3Dmarg=
+in-top:0;margin-bottom:0;list-style-type:revert><li aria-level=3D3 style=3D=
+Margin:0>Google&#39;s obligation to make legally required updates to our di=
+gital content, services and goods.</li><li aria-level=3D3 style=3DMargin:0>=
+A new, online &#39;withdrawal button&#39; in the <em>EEA instructions on wi=
+thdrawal </em>section.</li></ul></div></li><li aria-level=3D2 style=3DMargi=
+n:0>
+We also removed the <em>Handling requests for your data</em> section, becau=
+se we&#39;re centralising our data disclosure language on our <a href=3Dhtt=
+ps://c.gle/AOPyDKStevNuFGhQGayK5LSiUGjaVSWn29wESiRbxMQZKcCcAcK4Zk2gNqMUmIVZ=
+xmzehZVE2rwa2k7ugzWwbB3oZR4duoUYp2Hj2UNWjFryHJtBs4kGtzsPEnyZO34BASb4NnveWR8=
+1YlyWgSa8PxHTAEADh0n_9dVFtBtisNpc1j037X9nD4cqfanPxawBKzD9T8eGOp6nPzyE8tJHpt=
+L-JPyrpizsgVtlewGJDs7qzIk9KZ0mkrxCebBLnfta5R5UfuRmycDdKkNmSP8rwPlV-n74GqoZv=
+_mviYUpLtFIX47C82ou5_Jt05_XyvZkK4XmbkjrSzb65GyyDuAFEtzot0MqHOTjW_orfHI_dZLq=
+LRELQCWtEasdHojaeKz_mgI3IR8WnN8FJOP1IVOFHwEEFYDpnk9BnZWMoxlNjSR9hTB5LWPkv0x=
+cUGQLuIQeXBim28Rd7MP7uM-2UHlk8por5N8AcpztIDvX_qPkEXqucJhWzKQ target=3D_self=
+ data-mce-attributes-count=3D1 style=3D"text-decoration: underline; color: =
+#1967d2;">main data disclosure policy page</a>.<a href=3Dhttps://c.gle/AOPy=
+DKStevNuFGhQGayK5LSiUGjaVSWn29wESiRbxMQZKcCcAcK4Zk2gNqMUmIVZxmzehZVE2rwa2k7=
+ugzWwbB3oZR4duoUYp2Hj2UNWjFryHJtBs4kGtzsPEnyZO34BASb4NnveWR81YlyWgSa8PxHTAE=
+ADh0n_9dVFtBtisNpc1j037X9nD4cqfanPxawBKzD9T8eGOp6nPzyE8tJHptL-JPyrpizsgVtle=
+wGJDs7qzIk9KZ0mkrxCebBLnfta5R5UfuRmycDdKkNmSP8rwPlV-n74GqoZv_mviYUpLtFIX47C=
+82ou5_Jt05_XyvZkK4XmbkjrSzb65GyyDuAFEtzot0MqHOTjW_orfHI_dZLqLRELQCWtEasdHoj=
+aeKz_mgI3IR8WnN8FJOP1IVOFHwEEFYDpnk9BnZWMoxlNjSR9hTB5LWPkv0xcUGQLuIQeXBim28=
+Rd7MP7uM-2UHlk8por5N8AcpztIDvX_qPkEXqucJhWzKQ target=3D_self data-mce-attri=
+butes-count=3D1 style=3D"text-decoration: underline; color: #1967d2;"></a><=
+/li>
+</ul></div></li><li aria-level=3D1 style=3DMargin:0><strong>If you&#39;re b=
+ased outside the EEA:=C2=A0</strong><div style=3Dmargin-left:0><ul style=3D=
+margin-top:0;margin-bottom:0;list-style-type:revert><li aria-level=3D2 styl=
+e=3DMargin:0>In addition to the changes in the <em>In general</em> section,=
+ we added new disclosures and disclaimers, including ones about AI outputs.=
+</li><li aria-level=3D2 style=3DMargin:0>
+If you&#39;re based in India, we also added new reporting language about ou=
+r obligations if you violate applicable law.</li></ul></div></li></ul></div=
+></td></tr></tbody></table><table class=3D"paragraph_block block-7" width=
+=3D100% border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation styl=
+e=3Dmso-table-lspace:0;mso-table-rspace:0;word-break:break-word><tbody><tr>=
+<td class=3Dpad style=3Dpadding-bottom:12px;padding-left:35px;padding-right=
+:35px;padding-top:25px><div style=3D"color:#3c4043;direction:ltr;font-famil=
+y:&#39;Google Sans Text&#39;,Roboto,arial,sans-serif;font-size:14px;font-we=
+ight:400;letter-spacing:0;line-height:1.5;text-align:left;mso-line-height-a=
+lt:21px"><p style=3Dmargin:0>
+If you&#39;re a parent or guardian and you allow your child to use the serv=
+ices, please review the updates to our terms with your child and help them =
+decide whether they need to make any changes to their account. Please remem=
+ber that these terms apply to you and that you&#39;re responsible for your =
+child&#39;s activity on the services.</p></div></td></tr></tbody></table><t=
+able class=3D"paragraph_block block-8" width=3D100% border=3D0 cellpadding=
+=3D0 cellspacing=3D0 role=3Dpresentation style=3Dmso-table-lspace:0;mso-tab=
+le-rspace:0;word-break:break-word><tbody><tr><td class=3Dpad style=3Dpaddin=
+g-bottom:12px;padding-left:35px;padding-right:35px;padding-top:25px><div st=
+yle=3D"color:#3c4043;direction:ltr;font-family:&#39;Google Sans Text&#39;,R=
+oboto,arial,sans-serif;font-size:14px;font-weight:400;letter-spacing:0;line=
+-height:1.5;text-align:left;mso-line-height-alt:21px"><p style=3Dmargin:0>
+If you don&#39;t agree to the new terms, you should remove <a href=3Dhttps:=
+//c.gle/AOPyDKRl_SKGyhPMcDrFNcPbVqh5CAQNtQejCAAyUsjAH1BSFGh_EovFtvIyLg8H5-P=
+PilKW-NSmjhK29kzEA0ReEzM6IX6ntFlWkuiW13Y5pY_MIj7i53nkNwaq8JK2YCRT7v55vS54b6=
+AD5NLTncTGxHrQFyt2UrCHpXp4ghVP0cAUDkjOPJp4ZMx9P_4n7_STX14DHOjln8a5eBqylwN2S=
+Fy4NqKIxiCzWvHYv-bKg0dbN8EjUQ13OtHy_omXJ7AJyg_5aMPo4DiRxwquk8qlT4o86EktonU9=
+0YGCH71uP3yjmUAtAIUHQQ6HwMtcejxP8lyBlh2GiLnVEQKwtUjENLY8H-LYzj5vU-hp9FJYhSy=
+VEiTuUAZhM1zjfarOniwLBNAjLVZWuOqIEyUgyP4YAvMWRmMS5T2C-hArnlhInfbiTCWH1HRwO7=
+kvWcDVXLqViwcHds5EV5B_Au2mxIUip5Qq5MnflQkvTZf9P8YLelmMrs90svA2FVDyMFkbqqsVE=
+D-OkYPdjk-biJKlGLwnUO3UJQ target=3D_self style=3D"text-decoration: underlin=
+e; color: #1967d2;">your content</a> and stop using the services. You can a=
+lso end your relationship with us at any time, without penalty, by <a href=
+=3Dhttps://c.gle/AOPyDKS9Pky3FNkpGBXUscQ6HbijOFSf0pqH9tkuE_gcKkIUKVy2zAEQwV=
+tnNCIUr5VSPvFqeanu1RT-OdwnlVBgXToF1n_vMN3H09ia8hh8euxp-o39pJ2ZrdftUu_pq0SW-=
+HYWGyQUefjU6Yv5Ab80ud6DRuP4I8WSih8JBr5I1bdq2nrJ0SmqBg57BkaM3AT3z93uwP9rXX-f=
+1BTU_UGFAIznBoHkiylIA4wOYPl5PfBwE1gLpCPgqoNMSmpTChpb3w1woS40suQ5BRODwIKSyVe=
+FEOuq2eCnxREAPpS_LY52WrInKoC6MDaHtvbdfxgDtZwvq03bvmPAubyJrgqS3deA7IZU3SS1gn=
+3Xg-KMyP9RCdirpFGUvA9rEdo6JRybCDwGHNWUioSIMt_fxkCwbus1SF8_y6-gcKCgIfwULoq4Z=
+3a9aPieUsJIIKMHlQeRp1Jy3AQ7BqBOv1Nyd5ZRRpRJHjcUMpMOed6f target=3D_self styl=
+e=3D"text-decoration: underline; color: #1967d2;">closing your Google Accou=
+nt</a>.</p></div></td></tr></tbody></table>
+<table class=3D"paragraph_block block-9" width=3D100% border=3D0 cellpaddin=
+g=3D0 cellspacing=3D0 role=3Dpresentation style=3Dmso-table-lspace:0;mso-ta=
+ble-rspace:0;word-break:break-word><tbody><tr><td class=3Dpad style=3Dpaddi=
+ng-bottom:60px;padding-left:35px;padding-right:35px;padding-top:12px><div s=
+tyle=3D"color:#3c4043;direction:ltr;font-family:&#39;Google Sans Text&#39;,=
+Roboto,arial,sans-serif;font-size:14px;font-weight:400;letter-spacing:0;lin=
+e-height:1.5;text-align:left;mso-line-height-alt:21px"><p style=3Dmargin:0>=
+Thank you for using Google services!=C2=A0</p></div></td></tr></tbody></tab=
+le></td></tr></tbody></table></td></tr></tbody></table><table class=3D"row =
+row-3" align=3Dcenter width=3D100% border=3D0 cellpadding=3D0 cellspacing=
+=3D0 role=3Dpresentation style=3Dmso-table-lspace:0;mso-table-rspace:0><tbo=
+dy><tr><td><table class=3D"row-content stack" align=3Dcenter border=3D0 cel=
+lpadding=3D0 cellspacing=3D0 role=3Dpresentation style=3D"mso-table-lspace:=
+0;mso-table-rspace:0;border-radius:0;color:#000;width:570px;margin:0 auto" =
+width=3D570><tbody><tr><td class=3D"column column-1" width=3D100% style=3Dm=
+so-table-lspace:0;mso-table-rspace:0;font-weight:400;text-align:left;paddin=
+g-bottom:40px;padding-left:35px;padding-right:35px;padding-top:40px;vertica=
+l-align:top><table class=3D"image_block block-1" width=3D100% border=3D0 ce=
+llpadding=3D0 cellspacing=3D0 role=3Dpresentation style=3Dmso-table-lspace:=
+0;mso-table-rspace:0><tbody><tr><td class=3Dpad style=3Dwidth:100%;padding-=
+right:0;padding-left:0><div class=3Dalignment align=3Dleft><div style=3Dmax=
+-width:100px><img src=3Dhttps://ci3.googleusercontent.com/meips/ADKq_Na_BBd=
+Ww4xSS1_7W0tRI-DubxDZ-zMFzjRzsAmvUiqb-6gL7Jet5x7E0yEggz3waGJpU7WGwrwsKD6WnX=
+yjJDfHE6ceVQ6TY7Dknt9OK4MdcewBpTNfNIxYzJ_R=3Ds0-d-e1-ft#http://services.goo=
+gle.com/fh/files/emails/updated_google_logo_new.png style=3Ddisplay:block;h=
+eight:auto;border:0;width:100% width=3D100 alt=3D"" title=3D"" height=3Daut=
+o></div></div></td>
+</tr></tbody></table><table class=3D"paragraph_block block-2" width=3D100% =
+border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=3Dmso-=
+table-lspace:0;mso-table-rspace:0;word-break:break-word><tbody><tr><td clas=
+s=3Dpad style=3Dpadding-top:25px><div style=3D"color:#5f6368;direction:ltr;=
+font-family:&#39;Google Sans Text&#39;,Roboto,arial,sans-serif;font-size:14=
+px;font-weight:400;letter-spacing:0;line-height:1.2;text-align:left;mso-lin=
+e-height-alt:17px"><p style=3Dmargin:0>
+=C2=A9 2026 Google LLC 1600 Amphitheatre Parkway, Mountain View, CA 94043=
+=C2=A0</p></div></td></tr></tbody></table><table class=3D"paragraph_block b=
+lock-3" width=3D100% border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpres=
+entation style=3Dmso-table-lspace:0;mso-table-rspace:0;word-break:break-wor=
+d><tbody><tr><td class=3Dpad style=3Dpadding-bottom:25px><div style=3D"colo=
+r:#5f6368;direction:ltr;font-family:&#39;Google Sans Text&#39;,Roboto,arial=
+,sans-serif;font-size:14px;font-weight:400;letter-spacing:0;line-height:1.2=
+;text-align:left;mso-line-height-alt:17px"><p style=3Dmargin:0>You have rec=
+eived this email to update you about important changes to Google&#39;s Term=
+s of Service.</p></div></td></tr></tbody></table></td></tr></tbody></table>=
+</td></tr></tbody></table></td></tr></tbody></table><!-- End --></body></ht=
+ml>
+--000000000000a0648406550c0484--
