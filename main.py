@@ -1,3 +1,4 @@
+import glob
 import imaplib
 import json
 import os
@@ -80,7 +81,7 @@ def fetch_eml_files(
 
             print(f"Saved {filename}")
 
-    print("Done. Fetched email!")
+    print("Done. Fetched all emails from account's inbox!")
 
 
 def detect_if_phishing(fetched_email):
@@ -107,12 +108,7 @@ def detect_if_phishing(fetched_email):
             found_keywords.append(keyword)
 
     # Check if we found any matches
-    if found_keywords:
-        print(f"PHISHING DETECTED: Found keywords: {found_keywords}")
-        return True
-    else:
-        print("EMAIL APPEARS CLEAN!")
-        return False
+    return bool(found_keywords), found_keywords
 
 
 if __name__ == "__main__":
@@ -132,13 +128,23 @@ if __name__ == "__main__":
         download_dir=test_data["download_dir"],
     )
 
-    uid = input("Enter UID of downloaded email (the file name): ")
+    # uid = input("Enter UID of downloaded email (the file name): ")
 
-    raw_email = os.path.join(test_data["download_dir"], f"{uid}.eml")
 
-    extracted_email = extract_email_content(raw_email)
-    print("--- EMAIL CONTENTS ---\n")
-    print(f"--- Subject ---\n{extracted_email[0]}\n")
-    print(f"--- Body ---\n{extracted_email[1]}\n")
+    for raw_email in glob.glob(os.path.join(test_data["download_dir"], "*.eml")):
 
-    is_phishing = detect_if_phishing(extracted_email)
+        extracted_email = extract_email_content(raw_email)
+
+        phishing_filter = detect_if_phishing(extracted_email)
+        is_phishing, found_keywords = phishing_filter[0], phishing_filter[1]
+
+        if phishing_filter[0]:
+            print(f"\n=== {raw_email} ===")
+            print(f"--- Subject ---\n{extracted_email[0]}\n")
+            print(f"--- Body ---\n{extracted_email[1]}\n")
+
+            print(f"PHISHING DETECTED!\nFound keywords: {found_keywords}")
+
+        else:
+            # Don't output anything if no keywords detected
+            pass
